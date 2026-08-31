@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import "./index.css";
 
-import Testimonials from "./components/Testimonials";
+import IntroSection from "./components/IntroSection";
 import { AuthProvider } from "./context/AuthContext";
-import AuthModal from "./components/AuthModal";
 import SceneBackground from "./components/SceneBackground";
 import StatsDashboard from "./components/StatsDashboard";
 import TechOrbit from "./components/TechOrbit";
@@ -24,12 +23,9 @@ import ContactSection from "./components/ContactSection";
 
 export default function App() {
   const [scroll, setScroll] = useState(0);
+  const [activeSection, setActiveSection] = useState("Home");
 
-  const [activeSection, setActiveSection] =
-    useState("Home");
-
-  const containerRef =
-    useRef<HTMLDivElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -40,8 +36,7 @@ export default function App() {
       const scrollTop = container.scrollTop;
 
       const maxScroll =
-        container.scrollHeight -
-        container.clientHeight;
+        container.scrollHeight - container.clientHeight;
 
       const progress =
         maxScroll > 0
@@ -50,32 +45,27 @@ export default function App() {
 
       setScroll(progress);
 
-      const sections =
-        document.querySelectorAll(
-          "[data-section]"
-        );
+      const sections = document.querySelectorAll(
+        "[data-section]"
+      );
 
       let current = "Home";
       let closest = Infinity;
 
       sections.forEach((section) => {
-        const rect =
-          (
-            section as HTMLElement
-          ).getBoundingClientRect();
+        const rect = (
+          section as HTMLElement
+        ).getBoundingClientRect();
 
         const distance = Math.abs(
-          rect.top -
-            window.innerHeight * 0.35
+          rect.top - window.innerHeight * 0.35
         );
 
         if (distance < closest) {
           closest = distance;
 
           const name =
-            section.getAttribute(
-              "data-section"
-            );
+            section.getAttribute("data-section");
 
           if (name) {
             current = name;
@@ -93,64 +83,75 @@ export default function App() {
       handleScroll
     );
 
-    return () =>
+    return () => {
       container.removeEventListener(
         "scroll",
         handleScroll
       );
+    };
   }, []);
 
   return (
-     <AuthProvider>
-      <AuthModal open={false} onClose={function (): void {
-        throw new Error("Function not implemented.");
-      } } />
-    <div
-      ref={containerRef}
-      className="
-      h-screen
-      overflow-y-auto
-      bg-black
-      text-white
-      "
-    >
-      <ThemeMorpher
-        currentSection={activeSection}
-      />
-      <BackgroundGlow />
+    <AuthProvider>
+      <div
+        ref={containerRef}
+        className="
+          h-screen
+          overflow-y-auto
+          bg-black
+          text-white
+        "
+      >
+        <ThemeMorpher
+          currentSection={activeSection}
+        />
 
-      <CursorAura />
-      <SceneBackground />
-      <FloatingStatus
-        currentSection={activeSection}
-      />
-      <CommandPalette
-  currentSection={activeSection}
-/>
-      <MiniMap
-  currentSection={activeSection}
-/>
-      <GlassNavbar
-        currentSection={activeSection}
-      />
+        <BackgroundGlow />
 
-      <ScrollProgress value={scroll} />
-       
-      <div data-section="Home">
-        <Hero />
+        <CursorAura />
+
+        <SceneBackground />
+
+        <FloatingStatus
+          currentSection={activeSection}
+        />
+
+        <CommandPalette
+          currentSection={activeSection}
+        />
+
+        <MiniMap
+          currentSection={activeSection}
+        />
+
+        <GlassNavbar
+          currentSection={activeSection}
+        />
+
+        <IntroSection />
+
+        <ScrollProgress value={scroll} />
+
+        <div data-section="Home">
+          <Hero />
+        </div>
+
+        <TechOrbit />
+
+        <div data-section="Projects">
+          <ProjectShowcase />
+        </div>
+
+        <AboutSection />
+
+        <ExperienceTimeline />
+
+        <StatsDashboard />
+
+        <SkillsSection />
+
+        <ContactSection />
       </div>
-      <TechOrbit />
-      <div data-section="Projects">
-        <ProjectShowcase />
-      </div>
-
-      <AboutSection /> 
-      <ExperienceTimeline />
-      <StatsDashboard />
-      <SkillsSection />
-      <ContactSection />
-      <Testimonials />
-    </div>
     </AuthProvider>
   );
 }
