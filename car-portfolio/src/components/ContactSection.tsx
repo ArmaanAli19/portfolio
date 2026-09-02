@@ -64,7 +64,7 @@ export default function ContactSection() {
             </h3>
 
             <p className="text-white/60">
-              your@email.com
+              armaanali.coder@gmail.com
             </p>
           </div>
 
@@ -74,7 +74,7 @@ export default function ContactSection() {
             </h3>
 
             <p className="text-white/60">
-              github.com/yourprofile
+              https://github.com/ArmaanAli19
             </p>
           </div>
 
@@ -84,27 +84,11 @@ export default function ContactSection() {
             </h3>
 
             <p className="text-white/60">
-              linkedin.com/in/yourprofile
+              https://www.linkedin.com/in/armaan-ali-409026371/
             </p>
           </div>
         </div>
 
-        <button
-          className="
-          mt-16
-          rounded-full
-          bg-white
-          px-10
-          py-5
-          text-black
-          font-semibold
-          transition-all
-          duration-300
-          hover:scale-105
-          "
-        >
-          Start A Conversation
-        </button>
       </div>
     </section>
   );
